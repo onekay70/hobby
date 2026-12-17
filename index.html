@@ -192,9 +192,10 @@
     .hero-inner {
       width: 100%;
       max-width: 1320px;
+      margin: 0 auto; /* Ini yang center-kan seluruh blok Hero */
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(28px, 4vw, 60px);
+      grid-template-columns: 1.25fr 0.75fr; /* Lebar sikit untuk teks & stats */
+      gap: clamp(28px, 4vw, 64px);
       align-items: center;
     }
     .hero-tag {
@@ -301,11 +302,17 @@
     .btn-outline:hover { border-color: var(--border-strong); }
 
     .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
       padding-top: 22px;
       border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr); /* 2x2 pada skrin telefon */
+      }
     }
     .stat strong {
       display: block;
