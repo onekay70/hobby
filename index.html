@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohd Hazwan — Backend &amp; Full-Stack Developer | TruGaTE</title>
+  <meta name="description" content="Portfolio of Mohd Hazwan (TruGaTE) — Core Backend &amp; Full-Stack Developer specializing in Java, Spring Boot, PostgreSQL, Malaysian government systems, and indie browser games." />
+  <meta name="author" content="Mohd Hazwan bin Mohd Najib" />
+  <meta name="theme-color" content="#0b0d17" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Mohd Hazwan — TruGaTE Portfolio" />
+  <meta property="og:description" content="Core Backend &amp; Full-Stack Developer · Building scalable web systems, tools &amp; indie browser games." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon (TG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='16' y='16' width='480' height='480' rx='116' fill='url(%23g)'/%3E%3Ctext x='256' y='266' text-anchor='middle' dominant-baseline='central' fill='%23fff' font-family='sans-serif' font-weight='700' font-size='228'%3ETG%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    // Apply saved theme immediately to prevent flash
+    (function () {
+      const saved = localStorage.getItem('tg-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #090b14;
+      --bg-elev: rgba(19, 23, 38, 0.78);
+      --card: #121626;
+      --card-hover: #171c30;
+      --border: rgba(139, 92, 246, 0.22);
+      --border-strong: rgba(139, 92, 246, 0.48);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent1: #8b5cf6;
+      --accent2: #0ea5e9;
+      --pill: rgba(139, 92, 246, 0.14);
+      --link: #38bdf8;
+      --timeline-line: rgba(139, 92, 246, 0.35);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: rgba(255, 255, 255, 0.85);
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: rgba(99, 102, 241, 0.2);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --pill: rgba(99, 102, 241, 0.1);
+      --link: #0284c7;
+      --timeline-line: rgba(99, 102, 241, 0.3);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.12), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(14, 165, 233, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 32px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pill);
+      color: #a78bfa;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      margin-bottom: 14px;
+    }
+    [data-theme="light"] .hero-tag { color: #6d28d9; }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.4vw, 2.6rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #a78bfa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-theme="light"] .hero h1 span {
+      background: linear-gradient(135deg, #6d28d9, #0284c7);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.15s, opacity 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--border-strong); }
+
+    /* Section Title */
+    section { scroll-margin-top: 78px; }
+    .sec-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 42px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(var(--accent1), var(--accent2));
+    }
+
+    /* Career Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--timeline-line);
+    }
+    .t-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .t-item:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .t-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .t-role { font-size: 1.02rem; font-weight: 700; }
+    .t-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a78bfa;
+      background: var(--pill);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .t-date { color: #6d28d9; }
+    .t-org {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--link);
+      margin-bottom: 8px;
+    }
+    .t-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .t-desc strong { color: var(--text); font-weight: 600; }
+    .t-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .t-tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    /* Ecosystem Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .card p { font-size: 0.87rem; color: var(--muted); flex: 1; margin-bottom: 14px; }
+    .card a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: none;
+    }
+    .card a:hover { text-decoration: underline; }
+
+    /* Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cert-card strong { display: block; font-size: 0.88rem; margin-bottom: 3px; }
+    .cert-card span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Tech Stack */
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+      margin: 0 6px;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding: 30px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="badge-icon">TG</div>
+        <span>Mohd Hazwan · TruGaTE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#certs">Certifications</a>
+        <a href="#stack">Tech Stack</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-tag">Core Backend &amp; Full-Stack Developer · Indie Game Creator</span>
+      <h1>Building <span>Scalable Web Systems</span>, Tools &amp; Browser Games</h1>
+      <p>
+        Core developer based in Selangor, Malaysia specializing in Java, Spring Boot, PostgreSQL,
+        and enterprise government platforms — while crafting indie games, AI workflows, and open
+        web utilities under the TruGaTE ecosystem.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://trugate.net" target="_blank" rel="noopener">Visit TruGaTE Portal ↗</a>
+        <a class="btn btn-outline" href="https://tru-gate.blogspot.com" target="_blank" rel="noopener">Read Blog ↗</a>
+        <a class="btn btn-outline" href="https://trugate.flarum.cloud/" target="_blank" rel="noopener">Join Forum ↗</a>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="sec-title">Work Experience &amp; Career Timeline</h2>
+      <div class="timeline">
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Core Backend &amp; Full-Stack Software Developer</span>
+            <span class="t-date">~3 Years (Current)</span>
+          </div>
+          <div class="t-org">Multimax Sales and Services Sdn Bhd · Government Systems</div>
+          <p class="t-desc">
+            Leading end-to-end development for <strong>MyTrust (ePemerbadanan)</strong> at BHEUU — including MySQL-to-PostgreSQL migration, SSL/GPG/SFTP security, client training, and external integrations with iPayment ANM &amp; JPN myIDENTITY. Also maintaining and developing backend microservices for <strong>ProMIS</strong> at BPH, JPM (dewan, senggara, perolehan, jrp, kuarters, rpp, pentadbiran &amp; kewangan).
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">Java</span>
+            <span class="t-tag">Spring Boot</span>
+            <span class="t-tag">PostgreSQL</span>
+            <span class="t-tag">Thymeleaf</span>
+            <span class="t-tag">Vue.js</span>
+            <span class="t-tag">iPayment / myIDENTITY</span>
+          </div>
+        </article>
+
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Freelance Web Developer</span>
+            <span class="t-date">2022 – 2023</span>
+          </div>
+          <div class="t-org">Independent Projects</div>
+          <p class="t-desc">
+            Delivered custom web development projects for <strong>PETAK</strong>, <strong>TPKKAT</strong>, <strong>Ocean Prosperity</strong>, and a Tone Excel website.
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">Full-Stack Web</span>
+            <span class="t-tag">Custom Portals</span>
+          </div>
+        </article>
+
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Highway Toll Systems Developer &amp; Hardware R&amp;D</span>
+            <span class="t-date">8 Years</span>
+          </div>
+          <div class="t-org">LEKAS, Besraya, AKLEH, GCE, EKVE &amp; Genting Toll</div>
+          <p class="t-desc">
+            Focused on hardware R&amp;D and backend integration for RFID readers, Touch 'n Go (TNG) readers, and open payment readers alongside real-time data monitoring and reporting systems across major Malaysian highways.
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">RFID / TNG Readers</span>
+            <span class="t-tag">Open Payment</span>
+            <span class="t-tag">Real-Time Monitoring</span>
+            <span class="t-tag">Reporting Systems</span>
+          </div>
+        </article>
+
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Government Web Application Developer</span>
+            <span class="t-date">Previous Role</span>
+          </div>
+          <div class="t-org">JKPTG, KPKT &amp; BPH (JPM)</div>
+          <p class="t-desc">
+            Developed <strong>MyEtapp v2</strong> for JKPTG with Mahkamah Tinggi integration, built <strong>ePBT</strong> for KPKT from initial stage to final portal, and maintained framework architecture for <strong>SBBPH</strong> at BPH, JPM.
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">MyEtapp v2</span>
+            <span class="t-tag">ePBT</span>
+            <span class="t-tag">SBBPH</span>
+          </div>
+        </article>
+
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Java Application Developer</span>
+            <span class="t-date">2013 – 2015</span>
+          </div>
+          <div class="t-org">HLAi</div>
+          <p class="t-desc">
+            Developed three enterprise projects using the LeBAH (Java-based framework), Oracle, and MySQL.
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">LeBAH (Java)</span>
+            <span class="t-tag">Oracle</span>
+            <span class="t-tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="t-item">
+          <div class="t-head">
+            <span class="t-role">Technical Support Specialist</span>
+            <span class="t-date">Early Career</span>
+          </div>
+          <div class="t-org">Client Support &amp; Field Operations</div>
+          <p class="t-desc">
+            Provided remote and on-site system troubleshooting, hardware installation, and hardware repair for clients.
+          </p>
+          <div class="t-tags">
+            <span class="t-tag">Troubleshooting</span>
+            <span class="t-tag">Hardware Repair</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2 class="sec-title">TruGaTE Ecosystem &amp; Side Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🌐 TruGaTE Portal</h3>
+          <p>Main web hub hosted on Cloudflare Workers &amp; D1 with developer utilities, curated AI directories, and live widgets.</p>
+          <a href="https://trugate.net" target="_blank" rel="noopener">Explore Portal →</a>
+        </div>
+        <div class="card">
+          <h3>📝 TruGaTE Blog (TB)</h3>
+          <p>Guides, hardware reviews, Linux setups, retro handheld insights, and practical AI coding workflows.</p>
+          <a href="https://tru-gate.blogspot.com" target="_blank" rel="noopener">Read Articles →</a>
+        </div>
+        <div class="card">
+          <h3>💬 TruGaTE Community (TF)</h3>
+          <p>Modern discussion forum covering indie game dev, AI coding agents, mini PCs, and gaming sessions.</p>
+          <a href="https://trugate.flarum.cloud/" target="_blank" rel="noopener">Open Forum →</a>
+        </div>
+        <div class="card">
+          <h3>🎮 Indie Games &amp; Arcade</h3>
+          <p>Browser &amp; Godot 4 indie titles including True Ancient Wars (TAW), Deadly Wars: Cyber Relics, NHI, and CDPBBG.</p>
+          <a href="https://tru-gate.blogspot.com/p/games.html" target="_blank" rel="noopener">Play Games →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2 class="sec-title">Certifications (Cognitive Class · IBM)</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <strong>Blockchain Essentials</strong>
+          <span>Code: BC0101EN · May 2020</span>
+        </div>
+        <div class="cert-card">
+          <strong>Introduction to Data Science</strong>
+          <span>Code: DS0101EN · May 2020</span>
+        </div>
+        <div class="cert-card">
+          <strong>Big Data 101</strong>
+          <span>Code: BD0101EN · May 2020</span>
+        </div>
+        <div class="cert-card">
+          <strong>Hadoop 101</strong>
+          <span>Code: BD0111EN · May 2020</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2 class="sec-title">Core Tech Stack</h2>
+      <div class="skills">
+        <span class="skill">Java &amp; Spring Boot</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">Thymeleaf &amp; Vue.js</span>
+        <span class="skill">Rust</span>
+        <span class="skill">Python &amp; Django</span>
+        <span class="skill">Cloudflare Workers / D1</span>
+        <span class="skill">Godot 4 &amp; HTML5 Canvas</span>
+        <span class="skill">Linux &amp; Docker</span>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Mohd Hazwan · TruGaTE Ecosystem ·
+      <a href="https://trugate.net" target="_blank" rel="noopener">Portal</a> ·
+      <a href="https://tru-gate.blogspot.com" target="_blank" rel="noopener">Blog</a> ·
+      <a href="https://trugate.flarum.cloud/" target="_blank" rel="noopener">Forum</a>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function syncLabel() {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    syncLabel();
+
+    btn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('tg-theme', next);
+      syncLabel();
+    });
+  </script>
+</body>
+</html>
